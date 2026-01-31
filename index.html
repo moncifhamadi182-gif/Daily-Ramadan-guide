@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رمضان يجمعنا | دليل الصائم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #020617; /* Very Dark Slate/Black */
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, h4, .traditional-font {
+        font-family: 'Amiri', serif;
+      }
+      
+      /* Stars Background Effect */
+      .stars-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+        background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      }
+      
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle 5s infinite;
+      }
+
+      @keyframes twinkle {
+        0% { opacity: 0; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.5); box-shadow: 0 0 4px #fff; }
+        100% { opacity: 0; transform: scale(1); }
+      }
+
+      /* Glow Utilities */
+      .lantern-glow {
+        filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.6));
+      }
+      
+      .text-glow {
+        text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="stars-container" id="stars-bg"></div>
+    <div id="root"></div>
+    <script>
+      // Generate random stars
+      const starsContainer = document.getElementById('stars-bg');
+      for(let i=0; i<100; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        starsContainer.appendChild(star);
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
